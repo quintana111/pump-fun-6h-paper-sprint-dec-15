@@ -25,15 +25,15 @@ import makefun_bot  # noqa: E402  (after the sys.path line: -P leaves the script
 # --- strategy parameters (all in lamports / bps unless noted) ---
 TARGET_BUY_LAMPORTS = 800_000_000      # ~0.8 SOL per position
 MIN_BUY_LAMPORTS = 100_000_000         # ~0.1 SOL: below this fees dominate
-MAX_BUYS_PER_BATCH = 3                 # selective: at most 3 new entries per batch
-MIN_TRADES = 6                         # need a minimum of observed trades
+MAX_BUYS_PER_BATCH = 5                 # at most 5 new entries per batch
+MIN_TRADES = 4                         # need a minimum of observed trades
 RECENT_WINDOW = 25                     # last N trades used for the flow check
 MIN_RECENT_TRADES = 5
-RISE_MIN_BPS = 1500                    # +15% from the first price seen
+RISE_MIN_BPS = 800                    # +8% from the first price seen
 RISE_MAX_BPS = 8000                    # +80%: already ran too far, skip the top
-FLOW_MIN_BUY_LAMPORTS = 100_000_000    # >= 0.1 SOL of buys in the recent window
-MAX_AGE_SLOTS = 20000                  # enter only young mints
-ENTRY_CUTOFF_SLOTS = 45000             # stop opening late in the 6h window
+FLOW_MIN_BUY_LAMPORTS = 50_000_000     # >= 0.05 SOL of buys in the recent window
+MAX_AGE_SLOTS = 30000                  # enter only young mints
+ENTRY_CUTOFF_SLOTS = 90000             # stop opening late in the 6h window
 TAKE_PROFIT_BPS = 2000                 # +20%
 STOP_LOSS_BPS = -1000                  # -10%
 TRAIL_ARM_BPS = 1200                   # trailing stop arms once up +12%
@@ -252,8 +252,6 @@ def on_batch(state, batch):
             if len(track.recent) < MIN_RECENT_TRADES:
                 continue
             if buy_recent < FLOW_MIN_BUY_LAMPORTS or buy_recent < 2 * sell_recent:
-                continue
-            if track.buy_sol <= track.sell_sol:
                 continue
             amount = state.max_buy_lamports(mint)
             if amount > TARGET_BUY_LAMPORTS:
