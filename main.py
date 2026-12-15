@@ -25,17 +25,17 @@ import makefun_bot  # noqa: E402  (after the sys.path line: -P leaves the script
 # --- strategy parameters (all in lamports / bps unless noted) ---
 TARGET_BUY_LAMPORTS = 800_000_000      # ~0.8 SOL per position
 MIN_BUY_LAMPORTS = 20_000_000          # ~0.02 SOL: 2x the 0.01 SOL guardrail floor
-MAX_BUYS_PER_BATCH = 8                 # at most 8 new entries per batch
+MAX_BUYS_PER_BATCH = 5                 # at most 5 new entries per batch
 MIN_TRADES = 4                         # need a minimum of observed trades
 RECENT_WINDOW = 25                     # last N trades used for the flow check
 MIN_RECENT_TRADES = 5
-RISE_MIN_BPS = 500                    # +5% from the first price seen
+RISE_MIN_BPS = 1200                   # +12% from the first price seen
 RISE_MAX_BPS = 8000                    # +80%: already ran too far, skip the top
 FLOW_MIN_BUY_LAMPORTS = 50_000_000     # >= 0.05 SOL of buys in the recent window
 MAX_AGE_SLOTS = 30000                  # enter only young mints
 ENTRY_CUTOFF_SLOTS = 90000             # stop opening late in the 6h window
-TAKE_PROFIT_BPS = 2500                 # +25%: winners need room to cover the fee share
-STOP_LOSS_BPS = -1000                  # -10%
+TAKE_PROFIT_BPS = 2000                 # +20%: bank winners sooner on stricter entries
+STOP_LOSS_BPS = -800                   # -8%
 TRAIL_ARM_BPS = 1200                   # trailing stop arms once up +12%
 TRAIL_GIVEBACK_BPS = 800               # sell if it gives back 8 points from the peak
 STALE_SLOTS = 6000                     # time-based exit for stale positions
